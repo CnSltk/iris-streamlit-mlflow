@@ -10,5 +10,8 @@ venv/
 .ruff_cache/
 data/
 train_model.py
-main.py
 README.md
+mlflow.db
+mlruns/
+mlartifacts/
+requirements-train.txt

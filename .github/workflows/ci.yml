@@ -8,7 +8,7 @@ permissions:
   packages: write
 
 env:
-  IMAGE_NAME: ghcr.io/mokuas/iris-streamlit:latest
+  IMAGE_NAME: ghcr.io/cnsltk/iris-streamlit:latest
 
 jobs:
   test-and-build:

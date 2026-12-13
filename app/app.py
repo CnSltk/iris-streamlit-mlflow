@@ -1,6 +1,19 @@
+import json
+from pathlib import Path
+
 import streamlit as st
 
 from predict import predict
+
+
+META_PATH = Path(__file__).resolve().parent / "model_meta.json"
+MLFLOW_UI_URL = "http://localhost:5000"
+
+
+def load_meta():
+    if not META_PATH.is_file():
+        return None
+    return json.loads(META_PATH.read_text(encoding="utf-8"))
 
 
 st.title("Iris")
@@ -26,3 +39,15 @@ if st.button("Predict"):
     features = [sepal_length, sepal_width, petal_length, petal_width]
     species = predict(features)
     st.success(f"Predicted species: {species}")
+
+# Footer: which model is in use, read from the file train_model.py wrote
+st.divider()
+meta = load_meta()
+if meta is None:
+    st.caption("Model metadata not found. Run `python train_model.py` first.")
+else:
+    st.caption(f"**Version:** {meta['version']}")
+    st.caption(f"**Best model:** {meta['best_model']}")
+    st.caption(f"**MLflow run:** `{meta['mlflow_run_id']}`")
+    st.caption(f"**Accuracy (validation):** {meta['metrics']['accuracy']:.3f}")
+    st.markdown(f"[Open MLflow UI]({MLFLOW_UI_URL})")

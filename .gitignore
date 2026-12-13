@@ -22,3 +22,8 @@ htmlcov/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# MLflow
+mlflow.db
+mlruns/
+mlartifacts/

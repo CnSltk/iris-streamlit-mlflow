@@ -4,8 +4,7 @@ import joblib
 
 
 CLASS_NAMES = ("Setosa", "Versicolor", "Virginica")
-MODEL_PATH = Path(__file__).resolve().parent.parent / "model.joblib"
-
+MODEL_PATH = Path(__file__).resolve().parent / "model.joblib"
 if not MODEL_PATH.is_file():
     raise FileNotFoundError(
         f"Trained model not found: {MODEL_PATH}. "

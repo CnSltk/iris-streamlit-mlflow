@@ -57,8 +57,7 @@ python -m pip install -r requirements-train.txt
 Start the MLflow server in its own terminal and leave it running:
 
 ```powershell
-mlflow server --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 5000
-```
+mlflow server --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 5000 --workers 1```
 
 Then train:
 

@@ -92,17 +92,17 @@ python -m pytest
 Build and run the image locally:
 
 ```powershell
-docker build -t iris-streamlit .
+docker build -t iris-streamlit-mlflow .
 ```
 
 ```powershell
-docker run --rm -p 8501:8501 iris-streamlit
+docker run --rm -p 8501:8501 iris-streamlit-mlflow
 ```
 
 Or run the published image:
 
 ```powershell
-docker run --rm -p 8501:8501 ghcr.io/cnsltk/iris-streamlit:latest
+docker run --rm -p 8501:8501 ghcr.io/cnsltk/iris-streamlit-mlflow:latest
 ```
 
 The image contains only the app and its trained model. It does not train or include
@@ -113,4 +113,4 @@ running on your machine.
 
 `.github/workflows/ci.yml` runs on every push. It installs `requirements.txt`, runs
 the tests, builds the Docker image and pushes it to
-`ghcr.io/cnsltk/iris-streamlit:latest`.
+`ghcr.io/cnsltk/iris-streamlit-mlflow:latest`.
